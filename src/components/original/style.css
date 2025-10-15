@@ -1,0 +1,155 @@
+/* Variables globales */
+:root {
+  --primary-color: #3498db;
+  --success-color: #27ae60;
+  --error-color: #c0392b;
+  --warning-color: #f39c12;
+  --spacing: 20px;
+}
+
+/* Contenedor principal */
+.game-container {
+  width: 90%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--spacing);
+  text-align: center;
+}
+
+/* Título responsive */
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: var(--spacing);
+}
+
+/* Estadísticas */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing);
+  margin: var(--spacing) 0;
+  flex-wrap: wrap;
+}
+
+.stats p {
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  background: rgba(52, 152, 219, 0.1);
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin: 0;
+}
+
+/* Contenedor del oponente */
+.opponent {
+  margin: var(--spacing) auto;
+  max-width: 300px;
+  width: 100%;
+}
+
+.opponent img {
+  width: min(200px, 80vw);
+  height: min(200px, 80vw);
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  object-fit: cover;
+}
+
+.opponent h3 {
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  margin-top: 10px;
+}
+
+/* Botones de elección */
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: var(--spacing) 0;
+  flex-wrap: wrap;
+}
+
+.choice-button {
+  padding: clamp(8px, 2vw, 10px) clamp(15px, 3vw, 20px);
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  border: none;
+  border-radius: 5px;
+  background: var(--primary-color);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  min-width: 100px;
+}
+
+.choice-button:hover {
+  transform: scale(1.05);
+  background: #2980b9;
+}
+
+/* Resultados */
+.result {
+  margin-top: var(--spacing);
+}
+
+.result p {
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  margin: 5px 0;
+}
+
+.result-text {
+  font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.result-text.victoria { color: var(--success-color); }
+.result-text.derrota { color: var(--error-color); }
+.result-text.empate { color: var(--warning-color); }
+
+/* Media queries para diferentes tamaños de pantalla */
+@media (max-width: 480px) {
+  .game-container {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .choices {
+    gap: 8px;
+  }
+
+  .choice-button {
+    flex: 1 1 100px;
+  }
+}
+
+@media (max-width: 360px) {
+  .stats {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .choice-button {
+    flex: 1 1 100%;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.opponent, .result {
+  animation: fadeIn 0.5s ease-in;
+}
+
+/* Estados de carga y error */
+.error {
+  color: var(--error-color);
+  text-align: center;
+  padding: var(--spacing);
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  background: rgba(231, 76, 60, 0.1);
+  border-radius: 8px;
+  margin: var(--spacing) 0;
+}

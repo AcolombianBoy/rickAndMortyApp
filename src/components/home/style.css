@@ -1,0 +1,42 @@
+.title {
+    position: fixed;
+        top: -22px;
+        left: 0;
+}
+.title h1 {
+    font-size:xx-large;
+    background-color: lightgreen;
+    color: black;
+    border-bottom: 2px solid black;
+    border-radius: 0 0 15px 15px;
+}
+/* Barra de búsqueda y botón de filtros */
+.search-bar-container {
+	display: flex;
+	gap: 1rem;
+	justify-content: center;
+	margin: 1rem 0;
+}
+
+.search-input {
+	padding: 0.5rem;
+	border-radius: 8px;
+	border: 1px solid #ccc;
+}
+
+.filter-btn {
+	padding: 0.5rem 1rem;
+	border-radius: 8px;
+	border: 1px solid #ccc;
+	background: #e0e0e0;
+	cursor: pointer;
+}
+
+/* Contenedor de filtros por especie */
+.filters-container {
+	margin-bottom: 1rem;
+	display: flex;
+	justify-content: center;
+	gap: 1rem;
+}
+

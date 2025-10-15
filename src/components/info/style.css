@@ -1,0 +1,37 @@
+/* style.css */
+.infoMain {
+    display: flex;
+    height: 100vh;
+    padding: 1rem;
+    flex-direction: column;
+    
+    background-image: url(/src/assets/Fondo.jpg); /* RUTA CORREGIDA */
+    
+    /* PROPIEDADES A AÑADIR/AJUSTAR */
+    background-repeat: no-repeat; /* Evita que la imagen se repita */
+    background-size: cover; /* Escala la imagen para que cubra todo el contenedor */
+    background-position: center; /* Centra la imagen */
+    background-attachment: fixed; /* Opcional: fija el fondo mientras el contenido se desplaza */
+}
+/* ... el resto de tu CSS ... */
+.infoMain h1{
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 2.5rem;
+    color: white;
+    text-shadow: 2px 2px 4px #000000;
+}
+.infoMain p{
+    text-align: center;
+    font-size: 1.5rem;
+    color: white;
+    text-shadow: 2px 2px 4px #000000;
+}
+.infoMain img{
+    display: block;
+    margin: 1rem auto;
+    width: 250px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
