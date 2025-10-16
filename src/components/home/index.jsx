@@ -10,11 +10,9 @@ function Home() {
     // Nuevos estados para búsqueda y filtro
     const [searchTerm, setSearchTerm] = useState('');
     const [speciesFilter, setSpeciesFilter] = useState('all');
-
     useEffect(() => {
         fetchCharacters(page, searchTerm, speciesFilter);
     }, [page, searchTerm, speciesFilter]);
-
     const fetchCharacters = async (pageNumber, name = '', species = '') => {
         try {
         setLoading(true);
@@ -36,23 +34,21 @@ function Home() {
         setLoading(false);
         }
     };
-
     // Manejador para la búsqueda
     const handleSearch = (e) => {
         setSearchTerm(e.target.value);
         setPage(1); // Resetear página al buscar
     };
-
     // Manejador para el filtro
     const handleSpeciesFilter = (e) => {
         setSpeciesFilter(e.target.value);
         setPage(1); // Resetear página al filtrar
     };
-
     return (
         <div className="home-container">
-        <h1>Personajes de Rick y Morty</h1>
-
+            <div className="title">
+                <h1>Personajes de Rick y Morty</h1>
+            </div>
         <div className="filters-container">
             <input
             type="text"
@@ -72,10 +68,8 @@ function Home() {
             <option value="Alien">Alien</option>
             </select>
         </div>
-
         {loading && <div className="loading">Cargando personajes...</div>}
         {error && <div className="error">{error}</div>}
-
         <div className="characters-grid">
             {characters.map((character) => (
             <div key={character.id} className="character-card">
@@ -95,7 +89,6 @@ function Home() {
             </div>
             ))}
         </div>
-
         {info && (
             <div className="pagination">
             <button 

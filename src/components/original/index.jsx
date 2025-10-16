@@ -10,9 +10,7 @@ function Original() {
     const [playerChoice, setPlayerChoice] = useState(null);
     const [computerChoice, setComputerChoice] = useState(null);
     const [result, setResult] = useState("");
-
     const choices = ["piedra", "papel", "tijeras"];
-
     const fetchRandomCharacter = async () => {
         try {
         setLoading(true);
@@ -28,15 +26,12 @@ function Original() {
         setLoading(false);
         }
     };
-
     useEffect(() => {
         fetchRandomCharacter();
     }, []);
-
     const getComputerChoice = () => {
         return choices[Math.floor(Math.random() * choices.length)];
     };
-
     const determineWinner = (player, computer) => {
         if (player === computer) return "empate";
         if (
@@ -48,15 +43,12 @@ function Original() {
         }
         return "derrota";
     };
-
     const handleChoice = (choice) => {
         const computerMove = getComputerChoice();
         setPlayerChoice(choice);
         setComputerChoice(computerMove);
-
         const gameResult = determineWinner(choice, computerMove);
         setResult(gameResult);
-
         if (gameResult === "victoria") {
         setWins(wins + 1);
         fetchRandomCharacter(); // Cambiar personaje al ganar
@@ -64,16 +56,15 @@ function Original() {
         setLosses(losses + 1);
         }
     };
-
     return (
         <div className="game-container">
-        <h2>Piedra, Papel o Tijeras vs Rick and Morty</h2>
-        
+        <div className="titleO">
+            <h2>Piedra, Papel o Tijeras</h2>
+        </div>
         <div className="stats">
             <p>Victorias: {wins}</p>
             <p>Derrotas: {losses}</p>
         </div>
-
         {loading && <p>Cargando oponente...</p>}
         {error && <p className="error">Error: {error}</p>}
         
@@ -83,7 +74,6 @@ function Original() {
             <h3>Tu oponente: {character.name}</h3>
             </div>
         )}
-
         <div className="choices">
             {choices.map((choice) => (
             <button 
@@ -95,7 +85,6 @@ function Original() {
             </button>
             ))}
         </div>
-
         {playerChoice && computerChoice && (
             <div className="result">
             <p>Tu elección: {playerChoice}</p>
